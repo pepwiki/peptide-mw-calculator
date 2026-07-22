@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peptide MW Calculator — Free Molecular Weight Calculator</title>
+  <meta name="description" content="Calculate monoisotopic molecular weight and molecular formula from peptide sequences. Zero-dependency, TypeScript, free tool.">
+  <meta property="og:title" content="Peptide MW Calculator">
+  <meta property="og:description" content="Free peptide molecular weight calculator. Calculate MW from amino acid sequences.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Peptide MW Calculator","url":"https://pepwiki.github.io/peptide-mw-calculator/","description":"Calculate monoisotopic molecular weight from peptide sequences","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+    .c{max-width:800px;margin:0 auto;padding:2rem}
+    h1{font-size:2.5rem;color:#fff;margin-bottom:.5rem}
+    .sub{color:#94a3b8;font-size:1.1rem;margin-bottom:2rem}
+    .s{background:#1e293b;border-radius:12px;padding:2rem;margin:2rem 0;border:1px solid #334155}
+    .s h2{color:#2dd4bf;margin-bottom:1rem}
+    label{display:block;color:#94a3b8;margin-bottom:.25rem;font-size:.875rem}
+    input{width:100%;padding:.75rem;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font-size:1.1rem;font-family:monospace;margin-bottom:1rem}
+    input:focus{outline:none;border-color:#2dd4bf}
+    .r{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:1.5rem;margin-top:1rem}
+    .rl{color:#94a3b8;font-size:.875rem}
+    .rv{color:#2dd4bf;font-size:1.5rem;font-weight:700;font-family:monospace}
+    .links{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+    .links a{color:#2dd4bf;text-decoration:none;padding:.5rem 1rem;border:1px solid #334155;border-radius:8px;transition:all .2s}
+    .links a:hover{border-color:#2dd4bf;background:rgba(45,212,191,.1)}
+    .ft{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #334155;color:#64748b;font-size:.875rem;text-align:center}
+    .ft a{color:#94a3b8}
+    pre{background:#0f172a;padding:1rem;border-radius:6px;overflow-x:auto;color:#e2e8f0;font-size:.9rem}
+    code{color:#2dd4bf}
+  </style>
+</head>
+<body>
+<div class="c">
+  <h1>Peptide MW Calculator</h1>
+  <p class="sub">Calculate monoisotopic molecular weight and molecular formula from amino acid sequences. Zero dependencies. TypeScript.</p>
+  <div class="s">
+    <h2>Calculate</h2>
+    <label for="seq">Amino Acid Sequence (1-letter codes)</label>
+    <input type="text" id="seq" placeholder="e.g. YGGFL" autocomplete="off" spellcheck="false">
+    <div class="r"><div class="rl">Molecular Weight</div><div class="rv" id="mw">—</div></div>
+    <div class="r" style="margin-top:.5rem"><div class="rl">Molecular Formula</div><div class="rv" id="formula">—</div></div>
+  </div>
+  <div class="s">
+    <h2>Install</h2>
+    <p style="color:#94a3b8;margin-bottom:.5rem">npm:</p>
+    <pre><code>npm install peptide-mw-calculator</code></pre>
+    <p style="color:#94a3b8;margin:1rem 0 .5rem">Usage:</p>
+    <pre><code>import { calculateMolecularWeight } from 'peptide-mw-calculator';
+calculateMolecularWeight('YGGFL'); // 555.62</code></pre>
+  </div>
+  <div class="links">
+    <a href="https://github.com/pepwiki/peptide-mw-calculator">GitHub</a>
+    <a href="https://www.npmjs.com/package/peptide-mw-calculator">npm</a>
+    <a href="https://wikipept.com">Wikipept</a>
+    <a href="https://encyclopeptide.com">Encyclopeptide</a>
+    <a href="https://kingstonpeptides.com">Kingston Peptides</a>
+  </div>
+  <div class="ft">
+    <p>Part of the <a href="https://wikipept.com">Wikipept</a> ecosystem.</p>
+    <p style="margin-top:.5rem">Research peptides and supplies: <a href="https://kingstonpeptides.com">Kingston Peptides</a></p>
+  </div>
+</div>
+<script>
+const AA={A:71.03711,R:156.10111,N:114.04293,D:115.02694,C:103.00919,E:129.04259,Q:128.05858,G:57.02146,H:137.05891,I:113.08406,L:113.08406,K:128.09496,M:131.04049,F:147.06841,P:97.05276,S:87.03203,T:101.04768,W:186.07931,Y:163.06333,V:99.06841};
+const F={A:'C3H5NO',R:'C6H12N4O',N:'C4H6N2O2',D:'C4H5NO3',C:'C3H5NOS',E:'C5H7NO3',Q:'C5H8N2O2',G:'C2H3NO',H:'C6H7N3O',I:'C6H11NO',L:'C6H11NO',K:'C6H12N2O',M:'C5H9NOS',F:'C9H9NO',P:'C5H7NO',S:'C3H5NO2',T:'C4H7NO2',W:'C11H10N2O',Y:'C9H9NO2',V:'C5H9NO'};
+const sub=n=>{const m={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};return String(n).split('').map(d=>m[d]||d).join('')};
+document.getElementById('seq').addEventListener('input',function(){
+  const s=this.value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(!s){document.getElementById('mw').textContent='—';document.getElementById('formula').textContent='—';return}
+  let mw=18.01056,atoms={C:0,H:0,N:0,O:0,S:0};
+  for(const c of s){
+    if(!AA[c]){document.getElementById('mw').textContent='Invalid';document.getElementById('formula').textContent='—';return}
+    mw+=AA[c];
+    const f=F[c]||'';const ms=f.match(/[A-Z][a-z]*\d*/g)||[];
+    for(const p of ms){const el=p.match(/[A-Z][a-z]*/)[1];const n=parseInt(p.match(/\d*/)[0])||1;atoms[el]=(atoms[el]||0)+n}
+  }
+  atoms.H-=2*(s.length-1);atoms.O-=(s.length-1);
+  document.getElementById('mw').textContent=mw.toFixed(4)+' Da';
+  let formula='';for(const el of['C','H','N','O','S'])if(atoms[el])formula+=el+(atoms[el]>1?sub(atoms[el]):'');
+  document.getElementById('formula').textContent=formula;
+});
+</script>
+</body>
+</html>
